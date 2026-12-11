@@ -187,12 +187,12 @@ In short: if a phone goes from **25+ mph to almost stopped within about 6 second
 
 If nobody taps **I'm OK** within 60 seconds, the other adults get an alert with the location. **Need help** alerts them immediately.
 
-To test it on one phone (nobody else is alerted), go to **Developer tools → Actions**, switch to **YAML mode** and run:
+To test it on one phone (nobody else is alerted), go to **Developer tools → Actions**, choose **Family Locator: Test crash alert** and pick the person under **Member**. Or switch to **YAML mode** and run:
 
 ```yaml
 action: family_locator.test_crash_alert
 data:
-  member: sam   # the person's id: the end of their tracker's name (device_tracker.family_locator_sam), also shown as member_id
+  member: device_tracker.family_locator_sam   # their Family Locator tracker (their member id, sam, also works)
 ```
 
 `member:` goes on its own line under `data:`, indented two spaces. Replace the `data: {}` that Home Assistant fills in, or the test is sent without a member and fails.
